@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Secure Note</title>
+
+<style>
+body {
+    margin: 0;
+    background: #0f1115;
+    color: #e6e6e6;
+    font-family: -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+}
+
+.box {
+    background: #1a1d24;
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    background: #0f1115;
+    color: white;
+}
+
+button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #3b82f6;
+    color: white;
+    cursor: pointer;
+}
+
+.secret {
+    display: none;
+    max-width: 700px;
+    background: #1a1d24;
+    padding: 30px;
+    border-radius: 16px;
+    white-space: pre-wrap;
+}
+
+.hint {
+    color: #9aa4b2;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="login">
+    <h2>Доступ</h2>
+    <div class="hint">Подсказка: любимый фильм</div>
+    <input type="password" id="pass" placeholder="Пароль">
+    <button onclick="check()">Открыть</button>
+</div>
+
+<div class="secret" id="secret">
+ТУТ ТВОЙ СЕКРЕТНЫЙ ТЕКСТ
+МОЖНО ЛЮБОЙ
+</div>
+
+<script>
+const hash = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459c6b9c7c3b3b4e5a"; // sha256 от 1234
+
+async function sha256(str) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function check() {
+    const input = document.getElementById("pass").value;
+    const inputHash = await sha256(input);
+
+    if (inputHash === hash) {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("secret").style.display = "block";
+    } else {
+        alert("Неверный пароль");
+    }
+}
+</script>
+
+</body>
+</html>
