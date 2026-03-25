@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <title>Secure Note</title>
-
 <style>
 body {
     margin: 0;
@@ -61,38 +60,29 @@ button {
 }
 </style>
 </head>
-
 <body>
 
 <div class="box" id="login">
     <h2>Доступ</h2>
-    <div class="hint">Подсказка: любимый фильм</div>
+    <div class="hint">имя плюшевого двухстороннего осьминога</div>
     <input type="password" id="pass" placeholder="Пароль">
     <button onclick="check()">Открыть</button>
 </div>
 
 <div class="secret" id="secret">
-ТУТ ТВОЙ СЕКРЕТНЫЙ ТЕКСТ
-МОЖНО ЛЮБОЙ
+джои ассоциируются с, кажется, осенью. то, как я упал в обморок на заборе крови пока ване сообщение писал, как весело в автобусе ехали - запомнилась, отчего то, термокружка, пока шли через школу. ассоциируется с тем, как слоняюсь - потерянная музыка. помню, как их слушал, с бухим батей домой возвращаясь с арбата, где мы, кажется, на тете по шаурме взяли. даже на окне ведь надпись осталась. с оммажем на щенков - обожаю, мол, гориллаз, да не люблю джой дивижн. давно признаемся иным, давно не снимся, много вспоминаем - не только ведь о себе, правда? риторическая хуйня. думаю. стёр надеюсь. бр в питере, гоша женился, игорь расстался в сыке. спасибо за сумку.
 </div>
 
 <script>
-const hash = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459c6b9c7c3b3b4e5a"; // sha256 от 1234
+const password = "жуждя";
 
-async function sha256(str) {
-    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-}
-
-async function check() {
+function check() {
     const input = document.getElementById("pass").value;
-    const inputHash = await sha256(input);
-
-    if (inputHash === hash) {
+    if(input === password) {
         document.getElementById("login").style.display = "none";
         document.getElementById("secret").style.display = "block";
     } else {
-        alert("Неверный пароль");
+        alert("он милый, вообще то");
     }
 }
 </script>
